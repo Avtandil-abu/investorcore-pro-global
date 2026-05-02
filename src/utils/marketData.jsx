@@ -2,11 +2,16 @@
 
 export const getLiveMarketRates = () => {
     return {
-        avgMortgageRate: 11.5, // საშუალო იპოთეკა
-        marketGrowth: 3.3,     // RPPI (ბინის ფასის ზრდა)
-        rentInflation: 4.6,    // CPI (ქირის ზრდა)
-        defaultPrice: 125000,
-        defaultRent: 750,
-        lastUpdated: new Date().toLocaleDateString()
+
+        avgMortgageRate: 6.8,   // Average 30-year fixed mortgage rate in US
+        marketGrowth: 4.2,      // Annual Real Estate Appreciation (Historical average)
+        rentInflation: 3.5,     // Annual Rental Growth Rate
+
+
+        defaultPrice: 350000,   // Median home price
+        defaultRent: 2100,      // Median monthly rent
+
+        lastUpdated: new Date().toLocaleDateString('en-US'),
+        source: "US Market Average"
     };
 };

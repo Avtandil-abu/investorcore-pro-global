@@ -1,46 +1,37 @@
 import React from 'react';
 import { TrendingUp } from 'lucide-react';
 
-const ComparisonModule = ({ price, rent, years, downPayment, stats, currSym, lang }) => {
-    // პროფესიონალური მიდგომა: ლარზე საშუალო დეპოზიტი 10%, დოლარზე 2%
-    // ვიყენებთ currSym-ს ($, ₾) ვალუტის ამოსაცნობად
-    const depositRate = (currSym === '₾') ? 0.10 : 0.02;
+const ComparisonModule = ({ price, rent, years, downPayment, stats, currSym = '$', lang = 'en' }) => {
 
-    const alternateInvestment = (price * (downPayment / 100)) * Math.pow(1 + depositRate, years);
+    // ამერიკული ბაზრისთვის საშუალო წლიური ამონაგები ალტერნატიულ ინვესტიციაზე (მაგ. ინდექს ფონდები)
+    // 0.05 ნიშნავს 5%-ს, რაც აშშ-ში რეალისტური კონსერვატიული მაჩვენებელია
+    const annualReturnRate = 0.05;
+
+    const alternateInvestment = (price * (downPayment / 100)) * Math.pow(1 + annualReturnRate, years);
     const totalRentPaid = rent * 12 * years;
     const depPlusRent = alternateInvestment - totalRentPaid;
     const isPurchaseBetter = stats.totalProfit > depPlusRent;
 
-    // სამენოვანი თარგმანი
+    // მხოლოდ ინგლისური ვერსია CodeCanyon-ისთვის
+    // სხვა ენები უნდა გაიტანო Perfex-ის ენის ფაილებში (english_lang.php)
     const content = {
-        ka: {
-            title: 'ინვესტიციის ალტერნატივა',
-            buy: 'ყიდვის სცენარი',
-            dep: 'დეპოზიტი + ქირა',
-            buyDesc: `წმინდა მოგება ${years} წლის შემდეგ`,
-            depDesc: 'შედეგი ბანკში დაზოგვით',
-            yes: '✓ ბინის ყიდვა უფრო მომგებიანია',
-            no: '✕ ფულის ბანკში დება სჯობს'
-        },
-        en: {
-            title: 'Investment Alternative',
-            buy: 'Purchase Scenario',
-            dep: 'Deposit + Rent',
-            buyDesc: `Net profit after ${years} years`,
-            depDesc: 'Result if saved in bank',
-            yes: '✓ Buying an apartment is more profitable',
-            no: '✕ Keeping money in bank is better'
-        },
-        ru: {
-            title: 'Альтернатива инвестиции',
-            buy: 'Сценарий покупки',
-            dep: 'Депозит + Аренда',
-            buyDesc: `Чистая прибыль через ${years} лет`,
-            depDesc: 'Результат при сбережении в банке',
-            yes: '✓ Покупка квартиры более выгодна',
-            no: '✕ Лучше держать деньги в банке'
-        }
-    }[lang || 'ka'];
+        title: 'Investment Comparison',
+        buy: 'Ownership Scenario',
+        dep: 'Alternative Investment',
+        buyDesc: `Net profit after ${years} years`,
+        depDesc: 'Potential growth in S&P 500 / Index',
+        yes: '✓ Real estate investment is more profitable',
+        no: '✕ Alternative investment yields better results'
+    };
+
+    // ციფრების ფორმატირება ამერიკულ სტანდარტზე (მაგ: 1,000,000)
+    const formatCurrency = (val) => {
+        return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: currSym === '$' ? 'USD' : 'USD', // თუ სხვა ვალუტაა, აქ შეგიძლია დინამიური გახადო
+            maximumFractionDigits: 0
+        }).format(Math.round(val));
+    };
 
     return (
         <div style={{
@@ -53,7 +44,8 @@ const ComparisonModule = ({ price, rent, years, downPayment, stats, currSym, lan
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
-            minHeight: '520px'
+            minHeight: '520px',
+            fontFamily: "'Inter', sans-serif" // სტანდარტული UI ფონტი
         }}>
             <div>
                 <h3 style={{ color: '#D4AF37', marginBottom: '30px', display: 'flex', alignItems: 'center', gap: '12px', fontSize: '20px' }}>
@@ -61,20 +53,27 @@ const ComparisonModule = ({ price, rent, years, downPayment, stats, currSym, lan
                 </h3>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                    {/* Purchase Scenario Card */}
                     <div style={{ padding: '25px', borderRadius: '25px', backgroundColor: '#070707', border: '1px solid #2563eb44', textAlign: 'center' }}>
                         <p style={{ fontSize: '12px', color: '#60a5fa', fontWeight: 'bold', textTransform: 'uppercase', marginBottom: '15px' }}>{content.buy}</p>
-                        <div style={{ fontSize: '30px', fontWeight: '900', color: '#fff', marginBottom: '10px' }}>{currSym}{Math.round(stats.totalProfit).toLocaleString()}</div>
+                        <div style={{ fontSize: '28px', fontWeight: '900', color: '#fff', marginBottom: '10px' }}>
+                            {formatCurrency(stats.totalProfit)}
+                        </div>
                         <p style={{ fontSize: '11px', color: '#888' }}>{content.buyDesc}</p>
                     </div>
 
+                    {/* Alternative Scenario Card */}
                     <div style={{ padding: '25px', borderRadius: '25px', backgroundColor: '#070707', border: '1px solid #D4AF3744', textAlign: 'center' }}>
                         <p style={{ fontSize: '12px', color: '#D4AF37', fontWeight: 'bold', textTransform: 'uppercase', marginBottom: '15px' }}>{content.dep}</p>
-                        <div style={{ fontSize: '30px', fontWeight: '900', color: '#fff', marginBottom: '10px' }}>{currSym}{Math.round(depPlusRent).toLocaleString()}</div>
+                        <div style={{ fontSize: '28px', fontWeight: '900', color: '#fff', marginBottom: '10px' }}>
+                            {formatCurrency(depPlusRent)}
+                        </div>
                         <p style={{ fontSize: '11px', color: '#888' }}>{content.depDesc}</p>
                     </div>
                 </div>
             </div>
 
+            {/* Verdict Section */}
             <div style={{
                 marginTop: '30px', padding: '20px', borderRadius: '20px', backgroundColor: 'rgba(255,255,255,0.03)',
                 textAlign: 'center', border: `1px dashed ${isPurchaseBetter ? '#4ade8044' : '#f8717144'}`

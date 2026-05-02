@@ -11,7 +11,6 @@ const InteractiveBackground = () => {
                 height: '100%',
                 zIndex: -1,
                 backgroundColor: '#050505',
-                // ყველა ნათება ერთად, უფრო მკვეთრი პროცენტებით
                 background: `
                     radial-gradient(circle at 0% 0%, rgba(212, 175, 55, 0.18) 0%, transparent 50%),
                     radial-gradient(circle at 100% 0%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),

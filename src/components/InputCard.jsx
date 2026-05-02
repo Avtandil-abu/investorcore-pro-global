@@ -16,7 +16,7 @@ const InputCard = ({ label, icon, value, setter, unit, min, max, tooltip, step }
     };
 
     const handleBlur = () => {
-        if (value === '' || value === null) setter(0);
+        if (value === '' || value === null) setter(min);
     };
 
     const increment = () => setter(prev => Math.min(max, (Number(prev) || 0) + step));
@@ -34,7 +34,8 @@ const InputCard = ({ label, icon, value, setter, unit, min, max, tooltip, step }
                 marginBottom: '16px',
                 border: isHovered ? '1px solid #D4AF37' : '1px solid #222',
                 position: 'relative',
-                transition: 'all 0.3s ease'
+                transition: 'all 0.3s ease',
+                boxShadow: isHovered ? '0 10px 30px rgba(212, 175, 55, 0.05)' : 'none'
             }}
         >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '10px' }}>
@@ -43,12 +44,14 @@ const InputCard = ({ label, icon, value, setter, unit, min, max, tooltip, step }
                         {icon}
                     </div>
                     <div>
-                        <p style={{ color: '#D4AF37', fontSize: '11px', margin: 0, fontWeight: '900', textTransform: 'uppercase' }}>{label}</p>
+                        <p style={{ color: '#D4AF37', fontSize: '11px', margin: 0, fontWeight: '900', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                            {label}
+                        </p>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '5px' }}>
                             <input
                                 type="text"
-                                value={value}
+                                value={value === '' ? '' : Number(parseFloat(value).toFixed(2))}
                                 onChange={handleChange}
                                 onBlur={handleBlur}
                                 style={{
@@ -64,15 +67,22 @@ const InputCard = ({ label, icon, value, setter, unit, min, max, tooltip, step }
                             <span style={{ fontSize: '18px', color: '#D4AF37', fontWeight: '900' }}>{unit}</span>
 
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                                <ChevronUp size={18} className="icon-btn" onClick={increment} style={{ cursor: 'pointer', color: '#444' }} />
-                                <ChevronDown size={18} className="icon-btn" onClick={decrement} style={{ cursor: 'pointer', color: '#444' }} />
+                                <ChevronUp
+                                    size={18}
+                                    onClick={increment}
+                                    style={{ cursor: 'pointer', color: isHovered ? '#D4AF37' : '#444', transition: '0.2s' }}
+                                />
+                                <ChevronDown
+                                    size={18}
+                                    onClick={decrement}
+                                    style={{ cursor: 'pointer', color: isHovered ? '#D4AF37' : '#444', transition: '0.2s' }}
+                                />
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div style={{ position: 'relative' }}>
-                    {/* აქ დაემატა ის წრე (i)-ს გარშემო */}
                     <div
                         onMouseEnter={() => setShowTooltip(true)}
                         onMouseLeave={() => setShowTooltip(false)}
@@ -86,21 +96,21 @@ const InputCard = ({ label, icon, value, setter, unit, min, max, tooltip, step }
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            fontSize: '10px',
-                            fontWeight: 'bold',
-                            opacity: 0.8
+                            opacity: showTooltip ? 1 : 0.6,
+                            transition: '0.3s'
                         }}
                     >
-                        i
+                        <Info size={12} strokeWidth={3} />
                     </div>
 
                     {showTooltip && (
                         <div style={{
                             position: 'absolute', bottom: '100%', right: '0',
-                            backgroundColor: '#1a1a1a', color: '#bbb', padding: '12px',
-                            borderRadius: '12px', width: '240px', fontSize: '12px',
-                            border: '1px solid #D4AF37', zIndex: 100, marginBottom: '10px',
-                            boxShadow: '0 10px 30px rgba(0,0,0,0.5)'
+                            backgroundColor: '#1a1a1a', color: '#eee', padding: '14px',
+                            borderRadius: '16px', width: '260px', fontSize: '12px',
+                            border: '1px solid #D4AF37', zIndex: 100, marginBottom: '12px',
+                            boxShadow: '0 15px 40px rgba(0,0,0,0.8)',
+                            lineHeight: '1.5'
                         }}>
                             {tooltip}
                         </div>
@@ -113,10 +123,18 @@ const InputCard = ({ label, icon, value, setter, unit, min, max, tooltip, step }
                 min={min}
                 max={max}
                 step={step}
-                value={Number(value) || 0}
+                value={value === '' ? 0 : Number(parseFloat(value).toFixed(2))}
                 onChange={(e) => setter(Number(e.target.value))}
-                className="golden-slider"
-                style={{ width: '100%', marginTop: '10px', accentColor: '#D4AF37' }}
+                style={{
+                    width: '100%',
+                    marginTop: '15px',
+                    accentColor: '#D4AF37',
+                    cursor: 'pointer',
+                    appearance: 'none',
+                    background: 'rgba(255, 255, 255, 0.1)',
+                    height: '4px',
+                    borderRadius: '2px'
+                }}
             />
         </div>
     );

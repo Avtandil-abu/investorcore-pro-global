@@ -1,47 +1,61 @@
 import React from 'react';
-import { useApp } from '../context/AppContext';
+import { RefreshCw } from 'lucide-react';
 
-const HeaderControls = () => {
-    const { lang, setLang, currency, setCurrency } = useApp();
-
-    const controlStyle = {
-        display: 'flex',
-        gap: '10px',
-        backgroundColor: 'rgba(255, 255, 255, 0.05)',
-        padding: '5px',
-        borderRadius: '12px',
-        backdropFilter: 'blur(10px)',
-        border: '1px solid rgba(255, 255, 255, 0.1)'
-    };
-
-    const btnStyle = (active) => ({
-        padding: '5px 10px',
-        borderRadius: '8px',
-        border: 'none',
-        backgroundColor: active ? '#D4AF37' : 'transparent',
-        color: active ? '#000' : '#888',
-        fontSize: '11px',
-        fontWeight: '900',
-        cursor: 'pointer',
-        transition: '0.3s'
-    });
-
+const HeaderControls = ({ onReset }) => {
     return (
-        <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
-            <div style={controlStyle}>
-                {['ka', 'en', 'ru'].map(l => (
-                    <button key={l} onClick={() => setLang(l)} style={btnStyle(lang === l)}>
-                        {l.toUpperCase()}
-                    </button>
-                ))}
+        <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px'
+        }}>
+            <div style={{
+                padding: '6px 12px',
+                backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                border: '1px solid rgba(212, 175, 55, 0.3)',
+                borderRadius: '8px',
+                display: 'flex',
+                alignItems: 'center'
+            }}>
+                <span style={{
+                    color: '#D4AF37',
+                    fontSize: '10px',
+                    fontWeight: '900',
+                    letterSpacing: '1px'
+                }}>
+                    USD ($)
+                </span>
             </div>
-            <div style={controlStyle}>
-                {['USD', 'GEL'].map(c => (
-                    <button key={c} onClick={() => setCurrency(c)} style={btnStyle(currency === c)}>
-                        {c === 'USD' ? '$' : '₾'}
-                    </button>
-                ))}
-            </div>
+
+            <button
+                onClick={onReset}
+                style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    backgroundColor: 'rgba(255, 71, 71, 0.05)',
+                    border: '1px solid rgba(255, 71, 71, 0.2)',
+                    color: '#f87171',
+                    padding: '6px 14px',
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    fontSize: '10px',
+                    fontWeight: '900',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.5px',
+                    transition: 'all 0.3s ease'
+                }}
+                onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = 'rgba(255, 71, 71, 0.1)';
+                    e.currentTarget.style.borderColor = '#f87171';
+                }}
+                onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'rgba(255, 71, 71, 0.05)';
+                    e.currentTarget.style.borderColor = 'rgba(255, 71, 71, 0.2)';
+                }}
+            >
+                <RefreshCw size={12} />
+                Reset Analysis
+            </button>
         </div>
     );
 };

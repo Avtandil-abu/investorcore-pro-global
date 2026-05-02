@@ -1,8 +1,16 @@
 import React, { useState } from 'react';
 import { Info } from 'lucide-react';
 
-const ResultCard = ({ label, value, color, tooltip }) => {
+const ResultCard = ({ label, value, color, tooltip, currSym = '$' }) => {
     const [showTooltip, setShowTooltip] = useState(false);
+
+    const formatValue = (val) => {
+        const isNegative = val < 0;
+        const absoluteValue = Math.abs(val).toLocaleString('en-US', {
+            maximumFractionDigits: 0
+        });
+        return isNegative ? `-${currSym}${absoluteValue}` : `${currSym}${absoluteValue}`;
+    };
 
     return (
         <div style={{
@@ -14,8 +22,9 @@ const ResultCard = ({ label, value, color, tooltip }) => {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
-            minHeight: '130px', // ოდნავ გავზარდეთ სიმაღლე, რომ სუნთქვა შეეძლოს
-            transition: '0.3s ease'
+            minHeight: '130px',
+            transition: 'all 0.3s ease',
+            cursor: 'default'
         }}>
             <div style={{
                 display: 'flex',
@@ -29,7 +38,7 @@ const ResultCard = ({ label, value, color, tooltip }) => {
                     fontWeight: '900',
                     textTransform: 'uppercase',
                     margin: 0,
-                    letterSpacing: '1px'
+                    letterSpacing: '1.5px'
                 }}>
                     {label}
                 </p>
@@ -37,51 +46,52 @@ const ResultCard = ({ label, value, color, tooltip }) => {
                 {tooltip && (
                     <div style={{ position: 'relative' }}>
                         <Info
-                            size={18} // იყო 14, გავხადეთ 18 (უფრო შესამჩნევია)
+                            size={20}
                             style={{
-                                color: '#D4AF37', // გახდა ოქროსფერი
+                                color: '#D4AF37',
                                 cursor: 'help',
-                                opacity: 0.6, // ოდნავ დავაკლეთ სიკაშკაშე, რომ არ "ყვიროდეს"
-                                transition: '0.2s'
+                                opacity: showTooltip ? 1 : 0.5,
+                                transition: '0.3s'
                             }}
-                            onMouseEnter={(e) => {
-                                setShowTooltip(true);
-                                e.currentTarget.style.opacity = '1'; // მაუსის მიტანისას ნათდება
-                            }}
-                            onMouseLeave={(e) => {
-                                setShowTooltip(false);
-                                e.currentTarget.style.opacity = '0.6';
-                            }}
+                            onMouseEnter={() => setShowTooltip(true)}
+                            onMouseLeave={() => setShowTooltip(false)}
                         />
 
                         {showTooltip && (
                             <div style={{
                                 position: 'absolute',
-                                bottom: '125%', // ოდნავ მაღლა ავწიეთ
-                                right: '0',
+                                bottom: '140%',
+                                right: '-10px',
                                 backgroundColor: '#1a1a1a',
-                                color: '#D4AF37', // ტექსტიც ოქროსფერი (ან #ddd თუ ძალიან ბევრი ოქროსფერი არ გინდა)
-                                padding: '16px', // გავზარდეთ შიდა დაშორება
-                                borderRadius: '15px',
-                                width: '260px', // გავზარდეთ სიგანე (იყო 200), რომ ტექსტი ჩაეტიოს
-                                fontSize: '12px', // ოდნავ გავზარდეთ ფონტი
+                                color: '#ffffff',
+                                padding: '16px 20px',
+                                borderRadius: '16px',
+                                width: '280px',
+                                fontSize: '13px',
                                 border: '1px solid #D4AF37',
-                                zIndex: 9999,
-                                boxShadow: '0 15px 40px rgba(0,0,0,0.8)',
-                                lineHeight: '1.5',
-                                textAlign: 'left', // მარცხნიდან დაწყება უფრო პროფესიონალურია გრძელი ტექსტისთვის,
-                                pointerEvents: 'none'
+                                zIndex: 99999,
+                                boxShadow: '0 20px 50px rgba(0,0,0,0.9)',
+                                lineHeight: '1.6',
+                                textAlign: 'left',
+                                visibility: 'visible',
+                                opacity: 1,
+                                pointerEvents: 'auto'
                             }}>
+                                <strong style={{ color: '#D4AF37', display: 'block', marginBottom: '8px', textTransform: 'uppercase', fontSize: '11px' }}>
+                                    Information
+                                </strong>
                                 {tooltip}
-                                {/* პატარა ისარი ქვემოთ */}
+
+                                {/* ისარი (Arrow) */}
                                 <div style={{
                                     position: 'absolute',
                                     top: '100%',
-                                    right: '10px',
-                                    borderWidth: '6px',
-                                    borderStyle: 'solid',
-                                    borderColor: '#D4AF37 transparent transparent transparent',
-                                    pointerEvents: 'none'
+                                    right: '15px',
+                                    width: '0',
+                                    height: '0',
+                                    borderLeft: '8px solid transparent',
+                                    borderRight: '8px solid transparent',
+                                    borderTop: '8px solid #D4AF37'
                                 }}></div>
                             </div>
                         )}
@@ -90,14 +100,15 @@ const ResultCard = ({ label, value, color, tooltip }) => {
             </div>
 
             <h3 style={{
-                color: value < 0 ? '#ff4d4d' : color, // თუ მინუსია, ავტომატურად წითლდება
+                color: value < 0 ? '#ff5f5f' : color,
                 fontSize: '32px',
                 fontWeight: '900',
                 marginTop: '0',
                 marginBottom: 0,
-                letterSpacing: '-1px'
+                letterSpacing: '-1px',
+                fontFamily: "'Inter', sans-serif"
             }}>
-                {value < 0 ? `-$${Math.abs(value).toLocaleString()}` : `$${value.toLocaleString()}`}
+                {formatValue(value)}
             </h3>
         </div>
     );

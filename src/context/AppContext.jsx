@@ -1,27 +1,23 @@
-// src/context/AppContext.jsx (სრული ფაილი განახლებული კურსით)
-
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { fetchExchangeRate } from '../utils/CurrencyService';
+import React, { createContext, useContext, useState } from 'react';
 
 const AppContext = createContext();
 
 export const AppProvider = ({ children }) => {
-    const [lang, setLang] = useState('en');
+    // Lock language to English and default currency to USD for the global market
+    const [lang] = useState('en');
     const [currency, setCurrency] = useState('USD');
-    const [rate, setRate] = useState(2.7); // საწყისი კურსი
 
-    // საიტის ჩატვირთვისას მოგვაქვს რეალური კურსი
-    useEffect(() => {
-        const updateRate = async () => {
-            const currentRate = await fetchExchangeRate();
-            setRate(currentRate);
-            console.log("მიმდინარე კურსი განახლდა:", currentRate);
-        };
-        updateRate();
-    }, []);
+    // Exchange rate is set to 1 as we are operating in a single currency (USD) environment.
+    // This ensures mathematical consistency across modules that might still reference the 'rate' variable.
+    const [rate] = useState(1);
 
     return (
-        <AppContext.Provider value={{ lang, setLang, currency, setCurrency, rate }}>
+        <AppContext.Provider value={{
+            lang,
+            currency,
+            setCurrency,
+            rate
+        }}>
             {children}
         </AppContext.Provider>
     );
