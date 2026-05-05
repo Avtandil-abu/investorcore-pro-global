@@ -21,7 +21,16 @@ import ExpenseModule from './components/ExpenseModule';
 import MarketBenchmark from './components/MarketBenchmark';
 import StressTest from './components/StressTest';
 import ExitStrategy from './components/ExitStrategy';
+import { Analytics } from '@vercel/analytics/react';
 
+function App() {
+  return (
+    <>
+      <YourMainComponent />
+      <Analytics />
+    </>
+  );
+}
 
 import { useApp } from './context/AppContext';
 import { calculateInvestment } from './utils/LogicEngine';
